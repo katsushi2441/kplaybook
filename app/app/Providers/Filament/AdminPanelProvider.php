@@ -31,6 +31,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->profile(config('kplaybook.demo') ? null : \Filament\Auth\Pages\EditProfile::class, isSimple: false)   // パスワードを変える画面（公開デモでは出さない）
             // 製品の見た目（kbibase と同じ: 左上に Kurage のキャラと製品名・ティールの色・ライトテーマ固定）
             ->brandName('Kurage AI 手順書')
             ->brandLogo(fn () => view('filament.brand.logo'))
