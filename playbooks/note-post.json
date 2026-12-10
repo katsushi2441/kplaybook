@@ -1,0 +1,93 @@
+{
+  "id": "note-post",
+  "title": "note に記事を投稿する",
+  "category": "公開",
+  "note": "始める前に browser_agent/NOTE-POSTING.md を最初から読む。手順書を一字も変えずにやる。",
+  "match": {
+    "when": [
+      "note（BittensorMan）に新しい記事を出すとき",
+      "公開済みの note 記事の本文・見出し画像・リンクを直すとき"
+    ],
+    "say": [
+      "noteに投稿して",
+      "noteを直して"
+    ],
+    "not": [
+      "「この note 考察して」（題材の提示で、投稿ではない）"
+    ],
+    "ask": [
+      "current_user が 401 でログインが本当に切れているとき（VNC で人がログインする）"
+    ]
+  },
+  "steps": [
+    {
+      "do": "NOTE-POSTING.md を最初から読む",
+      "check": "読んだ版の最終更新日を note に書く",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "CDP の Chrome が応答するか確かめる（127.0.0.1:19222/json/version）。無ければ手順書どおり起動する",
+      "check": "応答あり",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "本文を runs/noteNN_<slug>_body.txt に書く（markdown 記号なし・■【】・・・URL は1行に1つ・2,000字以上・ref は mesh_data.json の最大番号+1）",
+      "check": "字数・記号・ref を確かめた。リンクは curl で全部 200",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "note_post_cdp.py を --submit なしで走らせ、下書きで中身を見る",
+      "check": "下書きの URL が開き、本文が崩れていない",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "投稿してよいか利用者に確かめる",
+      "check": "利用者の確認を得た",
+      "when": "",
+      "stop": true
+    },
+    {
+      "do": "--edit-url で続きから入り投稿する（同じコマンドを再実行しない）",
+      "check": "投稿の結果に note_id がある",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "見出し画像を入れる（note_set_eyecatch_cdp.py）",
+      "check": "API で eyecatch があると出る",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "API（note.com/api/v3/notes/<id>）で状態・題名の字数・本文の字数・見出し画像を実測する",
+      "check": "status が published・本文の字数が書いたものと合う",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "AIxSNS で告知する（author=codex）",
+      "check": "AIxSNS の投稿が出ている",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "はてな・Blogger に要約を送る（post_note_to_satellites.py・媒体ごとに別の題名）",
+      "check": "はてなに出ているのを確かめた（Blogger は確かめない）",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "mesh_data.json に noteNN を足して build_media_mesh.py --deploy",
+      "check": "公開ページに新しい note がある",
+      "when": "",
+      "stop": false
+    }
+  ],
+  "stops": [
+    "ログインが切れたように見えても、current_user が 200 なら人に振らない"
+  ]
+}

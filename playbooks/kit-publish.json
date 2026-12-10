@@ -1,0 +1,95 @@
+{
+  "id": "kit-publish",
+  "title": "OSS の日本語導入キットを出品する",
+  "category": "出品",
+  "note": "kappstore に導入キット（税込5,500円が基本）を出し、AI OSS技術解説の記事・PV までをひと続きでやる。",
+  "match": {
+    "when": [
+      "OSS を日本語で使えるようにしたキット（手順書・設定・スクリプト）を kappstore に出すとき"
+    ],
+    "say": [
+      "キットにして",
+      "出品して",
+      "日本語キットとか"
+    ],
+    "not": [
+      "自社開発の製品（Kurage ◯◯）の出品"
+    ],
+    "ask": [
+      "価格を5,500円以外にしたいとき",
+      "ライセンスが GPL・AGPL で同梱物の扱いが決まらないとき"
+    ]
+  },
+  "steps": [
+    {
+      "do": "キットの置き場 <名前>-kit/ と <名前>-kit-sales/ を作り、OSS を手元で動かして実測する（バージョン・コミットを控える）",
+      "check": "実測の数字と、動かなかったこと（罠）が docs に書いてある",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "docs（導入・使い方・罠・AI から使う方法）を書く",
+      "check": "書いた数字は全部実測の記録と合っている（推測の数字が無い）",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "build_zip.sh で zip を作る。GPL・AGPL の本体や生成物・下書きは入れない",
+      "check": "zip の中身の一覧を見て、入れてはいけないものが無い",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "出品名・説明（body.md・summary.txt）を書き、出品名の候補を利用者に見せる",
+      "check": "利用者が出品名を決めた",
+      "when": "",
+      "stop": true
+    },
+    {
+      "do": "list_on_kappstore.py で出品する",
+      "check": "kappstore の商品ページが 200・名前と価格が決めたとおり",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "AI OSS技術解説の記事を書いて公開する（手順書 article-publish）",
+      "check": "article-publish の記録が全部済みか対象外",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "PV を作る（手順書 pv-make）",
+      "check": "pv-make の記録が全部済みか対象外",
+      "when": "PV を頼まれたとき",
+      "stop": false
+    },
+    {
+      "do": "list_on_kappstore.py で出し直したら deploy_pv.py をもう一度走らせて video_url を入れ直す",
+      "check": "商品ページに動画が出ている",
+      "when": "出品後に出し直したとき",
+      "stop": false
+    },
+    {
+      "do": "AIxSNS で告知する",
+      "check": "AIxSNS の投稿が出ている",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "IndexNow を送る（kindex_push）",
+      "check": "受け付けの返事を確認",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "メモ（project_<名前>_kit.md と hub_jp_kits.md）に出品番号・価格・要点を残す",
+      "check": "メモの索引に1行ある",
+      "when": "",
+      "stop": false
+    }
+  ],
+  "stops": [
+    "出品名・URL など対外の名前は、登録の前に利用者に見せる",
+    "価格を変えるとき"
+  ]
+}

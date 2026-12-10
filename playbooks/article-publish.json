@@ -1,0 +1,85 @@
+{
+  "id": "article-publish",
+  "title": "AI OSS技術解説の記事を公開する",
+  "category": "公開",
+  "note": "手書きの解説記事は https://exbridge.jp/vibeblog/<slug>.html が正本。CLAUDE.md の「AI OSS技術解説記事の公開〜転載〜動画」と同じ。",
+  "match": {
+    "when": [
+      "vwork/articles/ に書いた手書きの解説記事（キットの紹介記事を含む）を公開するとき"
+    ],
+    "say": [
+      "記事にして",
+      "公開して",
+      "ブログに書いて（OSS・キットの話）"
+    ],
+    "not": [
+      "VWorkブログ（vwork/blog/・publish.py で出す）",
+      "Horizon の自動ニュースまとめ（/vibeblog/ に入れない）",
+      "note の記事（手順書 note-post）"
+    ],
+    "ask": []
+  },
+  "steps": [
+    {
+      "do": "vwork/articles/YYYY-MM-DD-<slug>.md を書く（Zenn 形式の frontmatter・published: true・slug は12〜50字）。画像は vwork/articles/assets/",
+      "check": "価格・「無料」を売りにする文・他社の URL が無い",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "vwork/articles.md の一覧の先頭に1行足す",
+      "check": "一覧の先頭に新しい記事がある",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "RSS を作り直す（python3 vwork/scripts/build_articles_feed.py）",
+      "check": "articles/feed.xml に新しい記事がある",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "クロスドメインサイトマップを作り直して置く（build_crossdomain_sitemap.py --deploy）",
+      "check": "exbridge.jp/vwork-blog-sitemap.xml に新しい URL がある",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "git push する",
+      "check": "github.io/vwork/articles/<slug>.html が 200",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "/vibeblog/ に載せる（kpayload の build-vibeblog.ts → deploy.sh vibeblog）→ vibeblog_moved_articles.yml を commit/push",
+      "check": "https://exbridge.jp/vibeblog/<slug>.html が 200 で本文と画像が出る",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "はてな・Blogger に送る（post_to_hatena.py）",
+      "check": "はてなに出ているのを確かめた（Blogger は確かめない・待たない）",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "AIxSNS で告知する（URL は /vibeblog/ のもの）",
+      "check": "AIxSNS の投稿が出ている",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "IndexNow を送る（kindex_push）",
+      "check": "受け付けの返事を確認",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "ブログ動画を作る（generate_blog_video.py に /vibeblog/ の URL）",
+      "check": "kuragev.php?id=<job> が開く",
+      "when": "動画を頼まれたとき（製品の PV は手順書 pv-make）",
+      "stop": false
+    }
+  ],
+  "stops": []
+}

@@ -1,0 +1,96 @@
+{
+  "id": "pv-make",
+  "title": "製品の紹介動画（PV）を作る",
+  "category": "動画",
+  "note": "kpvgen で作る縦の短いPV。見せる場所は https://kurage.exbridge.jp/kpv/<id>。kurage のブログ動画（記事を読み上げる昔の作り方）で作らない。",
+  "match": {
+    "when": [
+      "kappstore の製品・導入キットの紹介動画",
+      "商品ページ（video_url）や記事に入れる動画"
+    ],
+    "say": [
+      "PV作って",
+      "動画も作って（製品・キットのとき）",
+      "/kpv/ の実写動画で"
+    ],
+    "not": [
+      "記事の内容を読み上げるブログ動画（AI OSS技術解説の記事の動画は kurage の generate_blog_video.py）",
+      "YouTube への投稿（頼まれたときだけ・連投しない）"
+    ],
+    "ask": [
+      "新しい H3 を作らずに既存の実写だけで組みたくなったとき（約37分かかるからと黙って省かない）"
+    ]
+  },
+  "steps": [
+    {
+      "do": "H3 のプロンプトを1本だけ書く（<製品>-sales/pv/h3_<tag>_a_prompt.txt・英語・Cinematic・製品の主張を1つの光の比喩に・文字は blank / blurred・8 seconds）",
+      "check": "ファイルが1本だけで、no text/captions と 8 seconds が入っている",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "enqueue_h3.py で rq キュー h3-192-168-0-14 に1本だけ投入する（約37分）",
+      "check": "rq のジョブ番号を控えた。投入は1本だけ（2本目を作らない）",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "待つあいだに、既存の実写クリップを kpvgen/outputs/h3_queue/ から選ぶ（製品に合う1本以上）と、画面・見本の画像のシーンを用意する",
+      "check": "使うクリップのファイル名と画像のファイル名が決まっている",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "spec（<製品>-sales/pv/<id>-short-40s.json）を書く。縦 1080×1920・縦長のクリップは fit:cover・横長は blur・全シーンに telop.main・poster の main/sub/badge・endcard の credit に「映像生成: MiniMax H3（セルフホスト）」・金額は書かない",
+      "check": "kpvgen の lint が通る（クリップ2本以上・poster・telop・credit・金額なし）",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "ナレーションを Audio8 で作る（narr.py）",
+      "check": "whisper で聞き取り直して、台本と読みが合っている",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "H3 の出来上がりを見る",
+      "check": "kpvgen/outputs/h3_queue/h3-<tag>-a-8s.mp4 があり、映像に文字化けや破綻が無い",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "kpvgen で組み立てる",
+      "check": "build が lint で止まらずに mp4 とポスターができた。縦のクリップが小さく枠に入っていない（cover）",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "出来上がりを人に見せる（ポスターと要所のコマ）",
+      "check": "利用者の確認を得た",
+      "when": "",
+      "stop": true
+    },
+    {
+      "do": "deploy_pv.py で置く（/pv/ に置く・kpv 台帳 kpv_data/videos.json に登録・kappstore の video_url と video_poster を入れる）",
+      "check": "https://kurage.exbridge.jp/kpv/<id> が 200 で動画が出る。商品ページに動画が出る",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "記事に入れる（頼まれたとき）。記事にはポスター画像と /kpv/<id>#ref=vibeblog-<id> へのリンク",
+      "check": "記事の公開URLで動画のリンクが 200",
+      "when": "記事への埋め込みを頼まれたとき",
+      "stop": false
+    },
+    {
+      "do": "IndexNow を送る（kindex_push・ホストごとに分けて）",
+      "check": "受け付けの返事を確認",
+      "when": "",
+      "stop": false
+    }
+  ],
+  "stops": [
+    "新しい H3 を2本以上作りたくなったとき（作るのは1本）",
+    "YouTube に上げるかどうか（頼まれたときだけ）"
+  ]
+}
