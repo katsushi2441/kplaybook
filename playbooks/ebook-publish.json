@@ -1,0 +1,142 @@
+{
+  "id": "ebook-publish",
+  "title": "製品の電子書籍を作って出す（本・ブログ2本・驚きのショート動画・YouTube）",
+  "category": "公開",
+  "note": "前例：『AI駆動ネット通販の始め方』（kbook-ai-ec・Mind の slug ai-ec・12/15）、『AI駆動BtoB受注の始め方』（kbook-b2b-order・b2b-order・12/16）。本は X-Direct Kurage Mind（https://www.exdirect.net/mind/）で下書き 0.1版から出す。ブログは vibeblog（技術）と exdirect.net/guide/（紹介）の2本（PUBLISHING_CHECKLIST.md）。動画は kurage/kosatsu/HOWTO.md。",
+  "match": {
+    "when": [
+      "当社の製品（Kurage ◯◯）の電子書籍を新しく作るとき"
+    ],
+    "say": [
+      "◯◯の電子書籍を作ろう",
+      "◯◯の本を作って",
+      "ブログとショート動画も作って（本を出したあと）"
+    ],
+    "not": [
+      "OSS の日本語導入キットの手順書（手順書 kit-publish）",
+      "AI OSS技術解説の記事だけ（手順書 article-publish）",
+      "製品の PV（手順書 pv-make）",
+      "出した本の版を上げるだけ（put_version.py で次の版を置き、notify_version.py で読者に知らせる）"
+    ],
+    "ask": [
+      "題名・Mind の slug・価格（税込）",
+      "X-Direct など自社の名前を出して実例を書くか"
+    ]
+  },
+  "steps": [
+    {
+      "do": "製品の資料を読む（README・ソースコード・kappstore の出品文・その製品のブログ）。前の本（kbook-b2b-order・kbook-ai-ec）の PLAN.md・STYLE.md・manuscript の形を見る。関係する自社の製品の kappstore の商品ID と GitHub の公開を確かめる",
+      "check": "製品が何をするか・自社の業務で実際に使っているかどうかを、資料で確かめた",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "題名の案を3つ（シリーズ「AI駆動◯◯の始め方 ― 副題」・検索で探される言葉を入れる）と、Mind の slug・価格（前の本は税込6,600円・先行応援10本・招待なし）・実例の扱いを出して、利用者に決めてもらう",
+      "check": "利用者が題名・slug・価格を決めた（その言葉を note に）",
+      "when": "",
+      "stop": true
+    },
+    {
+      "do": "/home/kojima/work/kbook-<slug>/ を作って git init（手元だけ）。前の本の scripts/build_html.py・cover/（cover.html・ogp.html・render.py・render_ogp.py・kurage.png）を写し、題名・副題・柱の4つ・帯の言葉・og:description を書き換える。PLAN.md（はじめに・3部14〜15章・付録A 指示書・付録B 用語集・おわりに・約5万字・分担 A〜D）と STYLE.md（読み手・定義・書かないこと・書いてよい事実・資料のパス）を書く",
+      "check": "STYLE.md の「書かないこと」に、失敗の経緯・売上や件数・取引先/仕入先/運送会社の名前・秘密の値・社内のパス、自社が使っていない製品を使っていると書かないこと、が入っている",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "表紙（cover/render.py → cover.png）と OGP 画像（render_ogp.py → ogp.png）を作る",
+      "check": "画像を開いて、題名・副題・柱の4つが切れずに読めることを見た",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "原稿を4人（エージェント A〜D）に分けて、同時に書いてもらう。STYLE.md と PLAN.md を全部読ませ、資料で確かめたことだけを書かせ、字数・使った資料・確かめられず書かなかったことを報告させる",
+      "check": "manuscript/ に PLAN.md のファイルが全部あり、合計の字数が目安に近い（wc -m）",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "原稿を点検する：社内のパス・IP・仕入先や運送会社の名前・合言葉の値・失敗の経緯が無いか（grep）、自社名の出てくる行を全部読む。書き手が報告した「コードと README の食い違い」を、自分でコードを読んで確かめる",
+      "check": "grep で出た行を読んで直した・自社名の行が STYLE.md の「書いてよい事実」の範囲に収まっている",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "製品の不具合が見つかったら、手元で直して動かして確かめ、直す中身と「GitHub・デモ・kappstore の zip に出すか」を利用者に聞く。出してよければ、GitHub に push、デモはサーバーのファイルを取って同じ直しを当てて .new→名前の付け替え、kappstore は台帳を触らず zip だけ差し替え（<製品>-sales/store/replace_zip.py）、それぞれ取り直して中身を確かめる。原稿は直ったあとの動きに書き直す",
+      "check": "利用者が出してよいと言った（その言葉を note に）・デモにログインして画面が出る・kappstore の zip の md5 が手元と一致",
+      "when": "書き手か点検で製品の不具合が見つかったとき",
+      "stop": true
+    },
+    {
+      "do": "HTML にする（cover.png → outputs/images/cover.jpg・/usr/bin/python3 scripts/build_html.py）。mind_description.txt（Mind の本の説明文）を書く。手元の git に commit",
+      "check": "outputs/index.html ができ、章の数が原稿の数と合う",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "Mind の紹介ページの中身 kmind/mind/inc/books/<slug>.json（feature.mcp_name＝<slug>-book・value・lead・steps・faq・related に kappstore の商品）を書き、kmind を commit・push → scripts/deploy.py --go",
+      "check": "deploy.py の最後の確かめで config.php・data が 403",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "本を置いて登録する：kmind/scripts/put_version.py --src kbook-<slug>/outputs --book <slug> --version 0.1 --label \"下書き 0.1版\" --title \"<題名>\" --price <税込> --ftp --register --go。続けて book_desc.py --file kbook-<slug>/mind_description.txt --go、api_call で price_limit 10・invite_open 0",
+      "check": "「md5 一致」「登録 book: OK」「登録 version: OK」が出た・返った本の price_limit が 10・invite_open が 0",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "公開ページ https://www.exdirect.net/mind/<slug> を確かめ、IndexNow（kindex_push で本のページと /mind/）を送る",
+      "check": "200・価格・先行応援の残り10本・「この本で入れるシステム」・og:image・/mind/<slug>/invite が 404・スマホの幅で scrollWidth 390",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "技術の記事（vibeblog）を書く：vwork/blog/YYYY-MM-DD-<slug>.md（前の記事と同じ frontmatter・「名古屋でシステム開発をしている小嶋です。」で始める・6,000〜7,000字・設計の理由と確かめ方・末尾に「キットと本」）。事実はコードで確かめる。cd vwork && /usr/bin/python3 scripts/publish.py blog/<file>.md",
+      "check": "公開確認 HTTP 200・AIxSNS の投稿ID が出た",
+      "when": "ブログを頼まれたとき（本を出したら「ブログとショート動画も作りますか」と聞く）",
+      "stop": false
+    },
+    {
+      "do": "紹介の記事（X-Direct ブログ）を書く：前のフォルダ（kvcart-sales/guide_b2border_20261216/）を kvcart-sales/guide_<件>_<日付>/ に写し、原稿 md（本の中身・使うシステム・kappstore の看板画像・vibeblog へのリンク）→ eyecatch-keys.json と eyecatch.py の日付 → eyecatch.py → build.py → bash upload.sh <slug> → announce.py（題名・1文・URL を書き換えて）→ kindex_push",
+      "check": "ページ 200・noindex なし・og:image・/guide/ の一覧とサイトマップに出る・スマホの幅で scrollWidth 390・看板の画像は検索の言葉がいちばん大きい",
+      "when": "ブログを頼まれたとき",
+      "stop": false
+    },
+    {
+      "do": "驚きのショート動画を kurage/kosatsu/HOWTO.md のとおりに作る：H3 の背景を1本（<製品>-sales/kosatsu/h3_<tag>_prompt.txt → kpvgen/enqueue_h3.py）、デモと Mind の画面を撮って切る（kbook-<slug>/kosatsu/caps.py・crop.py。価格の欄・実在の社名は外す）、specs/build_YYYYMMDD_<tag>.py（6場面・1と6は H3）、render_YYYYMMDD_<tag>.sh を背景で動かす",
+      "check": "「Kurage に登録 <id>」が出た・kuragev.php?id=<id> が 200",
+      "when": "ブログを書いたとき（頼まれなくても作る）",
+      "stop": false
+    },
+    {
+      "do": "出来上がりを見る：kurage/outputs/kosatsu/<slug>/short.mp4 からコマを抜き、見出し・テロップが画面の端に触れていないか、字幕と読みが合っているかを見る。合わなければ spec を直して同じジョブ番号で作り直す",
+      "check": "コマを開いて見た",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "記事2本に動画を入れる：サムネ https://kurage.exbridge.jp/thumbs/<id>.jpg を画像にして kuragev.php?id=<id>#ref=<記事> へリンク。vibeblog は publish.py --no-sns、guide は build.py → upload.sh で出し直す。AIxSNS（author=kurage で動画の告知）と kindex_push",
+      "check": "2本の公開ページに thumbs/<id>.jpg がある",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "YouTube に上げる：YOUTUBE_UPLOAD_PYTHON=/usr/bin/python3 node kurage/scripts/watch-kurage-shorts-upload.mjs upload <id> --title=<55字以内>",
+      "check": "oEmbed で公開を確かめた・上げたのはこの1本だけ",
+      "when": "利用者が「YouTube にも上げて」と言ったとき（続けて何本も上げない）",
+      "stop": false
+    },
+    {
+      "do": "メモに残す（memory の project_kbook_<slug>.md と MEMORY.md の1行）：題名・slug・価格・公開 URL・ブログ2本・動画・YouTube・製品を直したこと",
+      "check": "メモがある",
+      "when": "",
+      "stop": false
+    }
+  ],
+  "stops": [
+    "題名・slug・価格を利用者が決める前",
+    "見つけた製品の不具合を、GitHub・デモ・kappstore に出す前",
+    "H3 を2本以上作りたくなったとき（作るのは1本）",
+    "YouTube に上げるかどうか（頼まれたときだけ）"
+  ]
+}
