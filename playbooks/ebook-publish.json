@@ -2,7 +2,7 @@
   "id": "ebook-publish",
   "title": "製品の電子書籍を作って出す（本・ブログ2本・驚きのショート動画・YouTube）",
   "category": "公開",
-  "note": "前例：『AI駆動ネット通販の始め方』（kbook-ai-ec・Mind の slug ai-ec・12/15）、『AI駆動BtoB受注の始め方』（kbook-b2b-order・b2b-order・12/16）。本は X-Direct Kurage Mind（https://www.exdirect.net/mind/）で下書き 0.1版から出す。ブログは vibeblog（技術）と exdirect.net/guide/（紹介）の2本（PUBLISHING_CHECKLIST.md）。動画は kurage/kosatsu/HOWTO.md。",
+  "note": "前例：『AI駆動ネット通販の始め方』（kbook-ai-ec・Mind の slug ai-ec・12/15）、『AI駆動BtoB受注の始め方』（kbook-b2b-order・b2b-order・12/16）。本は X-Direct Kurage Mind（https://www.exdirect.net/mind/）で下書き 0.5版から出す。本を出したら、ブログ2本と驚きのショート動画まで聞かずに必ずやる（2026-12-18 ユーザー指示）。ブログは vibeblog（技術）と exdirect.net/guide/（紹介）の2本（PUBLISHING_CHECKLIST.md）。動画は kurage/kosatsu/HOWTO.md。",
   "match": {
     "when": [
       "当社の製品（Kurage ◯◯）の電子書籍を新しく作るとき",
