@@ -5,12 +5,14 @@
   "note": "前例：『AI駆動ネット通販の始め方』（kbook-ai-ec・Mind の slug ai-ec・12/15）、『AI駆動BtoB受注の始め方』（kbook-b2b-order・b2b-order・12/16）。本は X-Direct Kurage Mind（https://www.exdirect.net/mind/）で下書き 0.1版から出す。ブログは vibeblog（技術）と exdirect.net/guide/（紹介）の2本（PUBLISHING_CHECKLIST.md）。動画は kurage/kosatsu/HOWTO.md。",
   "match": {
     "when": [
-      "当社の製品（Kurage ◯◯）の電子書籍を新しく作るとき"
+      "当社の製品（Kurage ◯◯）の電子書籍を新しく作るとき",
+      "時事・政策テーマの電子書籍（『AIと知る◯◯』のシリーズ）を新しく作るとき"
     ],
     "say": [
       "◯◯の電子書籍を作ろう",
       "◯◯の本を作って",
-      "ブログとショート動画も作って（本を出したあと）"
+      "ブログとショート動画も作って（本を出したあと）",
+      "◯◯議員を調べて書籍化したい"
     ],
     "not": [
       "OSS の日本語導入キットの手順書（手順書 kit-publish）",
@@ -79,7 +81,7 @@
       "stop": false
     },
     {
-      "do": "本を置いて登録する：kmind/scripts/put_version.py --src kbook-<slug>/outputs --book <slug> --version 0.1 --label \"下書き 0.1版\" --title \"<題名>\" --price <税込> --ftp --register --go。続けて book_desc.py --file kbook-<slug>/mind_description.txt --go、api_call で price_limit 10・invite_open 0",
+      "do": "本を置いて登録する：kmind/scripts/put_version.py --src kbook-<slug>/outputs --book <slug> --version 0.5 --label \"下書き 0.5版\" --title \"<題名>\" --price <税込> --ftp --register --go。続けて book_desc.py --file kbook-<slug>/mind_description.txt --go、api_call で price_limit 10・invite_open 0",
       "check": "「md5 一致」「登録 book: OK」「登録 version: OK」が出た・返った本の price_limit が 10・invite_open が 0",
       "when": "",
       "stop": false
@@ -91,21 +93,21 @@
       "stop": false
     },
     {
-      "do": "技術の記事（vibeblog）を書く：vwork/blog/YYYY-MM-DD-<slug>.md（前の記事と同じ frontmatter・「名古屋でシステム開発をしている小嶋です。」で始める・6,000〜7,000字・設計の理由と確かめ方・末尾に「キットと本」）。事実はコードで確かめる。cd vwork && /usr/bin/python3 scripts/publish.py blog/<file>.md",
+      "do": "本を公開したら、利用者に聞かずに必ず技術の記事（vibeblog）を書く（2026-12-18 ユーザー指示「聞かないで進める・必ずやること」）：vwork/blog/YYYY-MM-DD-<slug>.md（前の記事と同じ frontmatter・「名古屋でシステム開発をしている小嶋です。」で始める・6,000〜7,000字・設計の理由と確かめ方・末尾に「キットと本」）。事実はコードで確かめる。cd vwork && /usr/bin/python3 scripts/publish.py blog/<file>.md",
       "check": "公開確認 HTTP 200・AIxSNS の投稿ID が出た",
-      "when": "ブログを頼まれたとき（本を出したら「ブログとショート動画も作りますか」と聞く）",
+      "when": "",
       "stop": false
     },
     {
-      "do": "紹介の記事（X-Direct ブログ）を書く：前のフォルダ（kvcart-sales/guide_b2border_20261216/）を kvcart-sales/guide_<件>_<日付>/ に写し、原稿 md（本の中身・使うシステム・kappstore の看板画像・vibeblog へのリンク）→ eyecatch-keys.json と eyecatch.py の日付 → eyecatch.py → build.py → bash upload.sh <slug> → announce.py（題名・1文・URL を書き換えて）→ kindex_push",
+      "do": "聞かずに必ず紹介の記事（X-Direct ブログ）を書く：前のフォルダ（kvcart-sales/guide_b2border_20261216/）を kvcart-sales/guide_<件>_<日付>/ に写し、原稿 md（本の中身・使うシステム・kappstore の看板画像・vibeblog へのリンク）→ eyecatch-keys.json と eyecatch.py の日付 → eyecatch.py → build.py → bash upload.sh <slug> → announce.py（題名・1文・URL を書き換えて）→ kindex_push",
       "check": "ページ 200・noindex なし・og:image・/guide/ の一覧とサイトマップに出る・スマホの幅で scrollWidth 390・看板の画像は検索の言葉がいちばん大きい",
-      "when": "ブログを頼まれたとき",
+      "when": "",
       "stop": false
     },
     {
-      "do": "驚きのショート動画を kurage/kosatsu/HOWTO.md のとおりに作る：H3 の背景を1本（<製品>-sales/kosatsu/h3_<tag>_prompt.txt → kpvgen/enqueue_h3.py）、デモと Mind の画面を撮って切る（kbook-<slug>/kosatsu/caps.py・crop.py。価格の欄・実在の社名は外す）、specs/build_YYYYMMDD_<tag>.py（6場面・1と6は H3）、render_YYYYMMDD_<tag>.sh を背景で動かす",
+      "do": "聞かずに必ず驚きのショート動画を kurage/kosatsu/HOWTO.md のとおりに作る：H3 の背景を1本（<製品>-sales/kosatsu/h3_<tag>_prompt.txt → kpvgen/enqueue_h3.py）、デモと Mind の画面を撮って切る（kbook-<slug>/kosatsu/caps.py・crop.py。価格の欄・実在の社名は外す）、specs/build_YYYYMMDD_<tag>.py（6場面・1と6は H3）、render_YYYYMMDD_<tag>.sh を背景で動かす",
       "check": "「Kurage に登録 <id>」が出た・kuragev.php?id=<id> が 200",
-      "when": "ブログを書いたとき（頼まれなくても作る）",
+      "when": "",
       "stop": false
     },
     {
