@@ -15,6 +15,11 @@
  * プロトコル: MCP stdio（JSON-RPC 2.0・1行1メッセージ）。
  */
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
+// Claude Code（Node）は標準入力をソケットでつなぐので、PHP の default_socket_timeout（60秒）が効き、
+// 60秒なにも来ないと fgets が false を返して中継が終わっていた。そのたびに立ち上げ直しと SSH のつなぎ直しが起き、
+// 1回失敗すると Claude Code はつなぎ直さず「not connected」のままになる（2026-12-19 実測）。待ち時間の上限を外す。
+ini_set('default_socket_timeout', '-1');
+stream_set_timeout(STDIN, 86400 * 365);
 
 $envFile = getenv('KPLAYBOOK_ENV_FILE') ?: '/home/kojima/work/aixec/.env';
 $env = [];
@@ -61,6 +66,12 @@ while (($line = fgets(STDIN)) !== false) {
     $method = (string) ($msg['method'] ?? '');
     if ($id === null && str_starts_with($method, 'notifications/')) { continue; }   // 通知には返事をしない
     [$raw, $err] = call_remote($line);
+    if ($raw === null) {
+        // 一時的な失敗（SSH の終了コード 255 など）は、使い回しの接続を閉じて1回だけやり直す
+        @exec('ssh -O exit -o ControlPath=' . escapeshellarg(str_replace(['%r', '%h', '%p'], [$user, $host, $port], $ctl)) . ' x 2>/dev/null');
+        sleep(2);
+        [$raw, $err] = call_remote($line);
+    }
     if ($raw !== null) { fwrite(STDOUT, $raw . "\n"); fflush(STDOUT); continue; }
     out(['jsonrpc' => '2.0', 'id' => $id, 'error' => ['code' => -32000, 'message' => $err]]);
 }
