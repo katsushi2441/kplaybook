@@ -1,0 +1,98 @@
+{
+  "id": "product-publish",
+  "title": "自社製品（Kurage ◯◯）を kappstore に出品する",
+  "category": "出品",
+  "note": "自社で開発した製品（Kurage ◯◯）を、GitHub・デモ・kappstore の商品ページまでひと続きで出す。前例: Kurage バーコード照合（kbarcode-sales）・Kurage AI 問診カルテ（kmonshin-sales）・Kurage 製品パスポート（kpassport-sales）。",
+  "match": {
+    "when": [
+      "自社で開発した製品（Kurage ◯◯・リポジトリ k◯◯）を kappstore に出すとき",
+      "製品の zip・説明・看板画像を出し直すとき"
+    ],
+    "say": [
+      "kappstore出して",
+      "出品して（自社製品のとき）",
+      "kappstore にも"
+    ],
+    "not": [
+      "OSS の日本語導入キットの出品（手順書 kit-publish）",
+      "電子書籍の公開（手順書 ebook-publish）"
+    ],
+    "ask": [
+      "名前と価格（出品の前に必ず見せて決めてもらう）",
+      "お客様（取引先）向けの要件を説明やデモに入れたくなったとき"
+    ]
+  },
+  "steps": [
+    {
+      "do": "製品の置き場を確かめる：製品のリポジトリ k◯◯（GitHub 公開・MIT・.env と鍵が入っていない）と、売るものの置き場 k◯◯-sales/（無ければ前例 kmonshin-sales/ を写して作る）",
+      "check": "git status がきれいで origin と同じ。git ls-files に .env・鍵・社内のパスが無い",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "デモを proto.exbridge.jp/<製品>/ に置く（k◯◯-sales/deploy_demo.sh）。noindex を付けず、sitemap.xml・demos.json・デモ一覧のカードに足して kindex_sitemap_submit と kindex_push",
+      "check": "デモの URL が 200 で本文が出る。demo_index_head.py --check で残り 0",
+      "when": "デモがまだ無いとき・直したとき",
+      "stop": false
+    },
+    {
+      "do": "配る zip を作る（製品の scripts/build_package.sh か git archive）。.env・データ・node_modules・ビルドの生成物・試験の鍵は入れない。README に入れ方・設定・確かめ方がある",
+      "check": "unzip -l で中身の一覧を見て、入れてはいけないものが無い。手元で展開して README どおりに動く",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "説明を書く：summary.txt（1段落）と body.md（デモの URL に #ref=kappstore-<製品>・画面ごとにできること・確かめた数字・守っている線・AI から使う口）。お客様の社名・要件、確かめていない数字、価格の比較は書かない",
+      "check": "書いた数字がコード・試験・実測の記録と合っている",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "看板画像 banner.png を作る（make_banner.py。Kurage のロゴとマスコット・検索される言葉を一番大きく・ライトテーマ）",
+      "check": "画像を開いて見て、字が切れていない・マスコットが変形していない",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "★ 出品名（説明つき）と価格（税込）を利用者に見せて決めてもらう。名前は出したあとに変えない（list_app.php は名前で商品を探すので、変えると二重に出る）",
+      "check": "利用者が名前と価格を選んだ",
+      "when": "",
+      "stop": true
+    },
+    {
+      "do": "list_on_kappstore.py（前例の写し・名前・デモ・税抜価格・zip・看板・seo_title・seo_desc を書き換える）で出品する。台帳は退避してから書き戻す",
+      "check": "app.php?id=<商品ID> が 200 で、名前・税込価格・看板・デモのリンクが決めたとおり。台帳の件数が減っていない",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "売り場をつなぐ：製品の README・デモのページ・その製品の本（kmind の mind/inc/books/<slug>.json の related）に kappstore の商品ページを足して出し直す",
+      "check": "それぞれの公開ページに kappstore のリンクが出ている",
+      "when": "README・デモ・本があるとき",
+      "stop": false
+    },
+    {
+      "do": "AIxSNS で告知する",
+      "check": "AIxSNS の投稿が出ている",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "IndexNow を送る（kindex_push：商品ページ・デモ）",
+      "check": "受け付けの返事を確認",
+      "when": "",
+      "stop": false
+    },
+    {
+      "do": "メモ（memory の project_<製品>.md と MEMORY.md の1行・hub_products）に商品ID・価格・デモ・置き場を残す",
+      "check": "メモの索引に1行ある",
+      "when": "",
+      "stop": false
+    }
+  ],
+  "stops": [
+    "出品名・価格は、登録の前に利用者に見せて決めてもらう",
+    "お客様向けの要件を説明やデモに入れるかどうか",
+    "ブログ・ショート・PV・YouTube は製品の出品だけでは作らない（頼まれたとき・本を出したときは ebook-publish に従う）"
+  ]
+}
