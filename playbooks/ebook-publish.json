@@ -81,8 +81,8 @@
       "stop": false
     },
     {
-      "do": "本を置いて登録する：kmind/scripts/put_version.py --src kbook-<slug>/outputs --book <slug> --version 0.5 --label \"下書き 0.5版\" --title \"<題名>\" --price <税込> --ftp --register --go。続けて book_desc.py --file kbook-<slug>/mind_description.txt --go、api_call で price_limit 10・invite_open 0",
-      "check": "「md5 一致」「登録 book: OK」「登録 version: OK」が出た・返った本の price_limit が 10・invite_open が 0",
+      "do": "本を置いて登録する：kmind/scripts/put_version.py --src kbook-<slug>/outputs --book <slug> --version 0.5 --label \"下書き 0.5版\" --title \"<題名>\" --price <税込> --ftp --register --go。続けて book_desc.py --file kbook-<slug>/mind_description.txt --go、api_call で invite_open 0、続けて api_call の {action: left, book: <slug>, left: 1} で先行応援価格の残りを1本にする（10 にしない・2026-12-17 ユーザー指示「残り1本にして」、12/21 再指摘）",
+      "check": "「md5 一致」「登録 book: OK」「登録 version: OK」が出た・left が 1・invite_open が 0・https://www.exdirect.net/mind/ の一覧でこの本が「残り1本」",
       "when": "",
       "stop": false
     },
