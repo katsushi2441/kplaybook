@@ -93,6 +93,12 @@
       "stop": false
     },
     {
+      "do": "聞かずに必ず紙の本（受注生産）を X-Direct に足す（2026-12-21 ユーザー指示。12/19〜20 の本で足し忘れが16冊あった）：前のフォルダ（kvcart-sales/paperbook_add_20261221/）を kvcart-sales/paperbook_<slug>_<日付>/ に写し、catalog/books.json をこの本の slug と電子版の税込価格だけにする → kmind-sales/print_pod/make_print_pdf.py <slug> でページ数を catalog/pages.txt に → build_products.py（時事の本は SOCIAL に slug を足す）→ build_apply.py → upload_images.sh → ../run_remote.sh apply_all.php（見るだけ）→ DO=1 → check.php → /google-shopping.xml を取り直す → kindex_push。売価は電子版の税別＋2,000円（税別）。PDF は前もって入稿しない（注文が入ってから）",
+      "check": "「新しく足す 1」のあと商品番号が出た・/product/<番号> が 200 で冒頭に電子版（/mind/<slug>）への枠がある・納期が「受注生産・約2週間」・広告に出さない（noad）・/google-shopping.xml にこの商品がある・本番 kv_data/paperbook_ids.json にこの slug がある",
+      "when": "",
+      "stop": false
+    },
+    {
       "do": "本を公開したら、利用者に聞かずに必ず技術の記事（vibeblog）を書く（2026-12-18 ユーザー指示「聞かないで進める・必ずやること」）：vwork/blog/YYYY-MM-DD-<slug>.md（前の記事と同じ frontmatter・「名古屋でシステム開発をしている小嶋です。」で始める・6,000〜7,000字・設計の理由と確かめ方・末尾に「キットと本」）。事実はコードで確かめる。cd vwork && /usr/bin/python3 scripts/publish.py blog/<file>.md",
       "check": "公開確認 HTTP 200・AIxSNS の投稿ID が出た",
       "when": "",
@@ -129,7 +135,7 @@
       "stop": false
     },
     {
-      "do": "メモに残す（memory の project_kbook_<slug>.md と MEMORY.md の1行）：題名・slug・価格・公開 URL・ブログ2本・動画・YouTube・製品を直したこと",
+      "do": "メモに残す（memory の project_kbook_<slug>.md と MEMORY.md の1行）：題名・slug・価格・公開 URL・紙の本の商品番号・ブログ2本・動画・YouTube・製品を直したこと",
       "check": "メモがある",
       "when": "",
       "stop": false
