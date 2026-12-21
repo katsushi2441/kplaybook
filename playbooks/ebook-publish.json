@@ -88,7 +88,7 @@
     },
     {
       "do": "公開ページ https://www.exdirect.net/mind/<slug> を確かめ、IndexNow（kindex_push で本のページと /mind/）を送る",
-      "check": "200・価格・先行応援の残り10本・「この本で入れるシステム」・og:image・/mind/<slug>/invite が 404・スマホの幅で scrollWidth 390",
+      "check": "200・価格・先行応援の残り1本・「この本で入れるシステム」・og:image・/mind/<slug>/invite が 404・スマホの幅で scrollWidth 390",
       "when": "",
       "stop": false
     },
