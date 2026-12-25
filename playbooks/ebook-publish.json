@@ -135,7 +135,7 @@
       "stop": false
     },
     {
-      "do": "メモに残す（memory の project_kbook_<slug>.md と MEMORY.md の1行）：題名・slug・価格・公開 URL・紙の本の商品番号・ブログ2本・動画・YouTube・製品を直したこと",
+      "do": "メモに残す（memory の project_kbook_<slug>.md と MEMORY.md の1行）：題名・slug・価格・公開 URL・紙の本の商品番号・ブログ2本・動画・YouTube・製品を直したこと。存命の人の本なら、kmind/xreply/book_subjects.json に「その人の X のアカウント → slug と vibeblog の紹介記事」も足す（本人のポストへの返信は紹介ブログの URL にするため。手順書 x-reply）",
       "check": "メモがある",
       "when": "",
       "stop": false
