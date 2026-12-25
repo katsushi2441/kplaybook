@@ -75,8 +75,8 @@
       "stop": false
     },
     {
-      "do": "Mind の紹介ページの中身 kmind/mind/inc/books/<slug>.json（feature.mcp_name＝<slug>-book・value・lead・steps・faq・related に kappstore の商品）を書き、kmind を commit・push → scripts/deploy.py --go",
-      "check": "deploy.py の最後の確かめで config.php・data が 403",
+      "do": "Mind の紹介ページの中身 kmind/mind/inc/books/<slug>.json（feature.mcp_name＝<slug>-book・value・lead・steps・faq・related に kappstore の商品）を書き、kmind を commit・push → scripts/deploy.py --go。実在の方を取り上げた本なら、同じ JSON に \"subject\": {\"names\": [\"◯◯\"], \"consent\": false} を入れる（Mind の本のページ・vibeblog・X-Direct ブログに了承の有無の一文が出る）。consent は、ご本人の了承をはっきりいただいたときだけ true（相互フォローやいいねは了承ではない）。了承をいただいたら consent=true → Mind を deploy → vibeblog を build/deploy → X-Direct ブログは kvcart-sales/guide_subject_notes_20261226/patch.php を SUBJECTS 付きで流す → IndexNow（2026-12-26 利用者指示）",
+      "check": "deploy.py の最後の確かめで config.php・data が 403・実在の方の本なら subject が入っていて、本のページに一文が出る",
       "when": "",
       "stop": false
     },
