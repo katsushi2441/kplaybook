@@ -16,6 +16,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Support\HtmlString;
 
 /** 直す案（AI や人が出す。手順書を直すかは人が決める）（2026-12-11） */
 class SuggestionResource extends Resource
@@ -63,7 +64,8 @@ class SuggestionResource extends Resource
                 ->url(fn (PlaybookSuggestion $r) => $r->playbook ? PlaybookResource::getUrl('edit', ['record' => $r->playbook]) : null),
             TextEntry::make('status')->label('状態')->badge()->formatStateUsing(fn ($state) => PlaybookSuggestion::STATUSES[$state] ?? $state),
             TextEntry::make('by')->label('出した')->placeholder('—'),
-            TextEntry::make('body')->label('案')->columnSpanFull()->extraAttributes(['style' => 'white-space:pre-wrap']),
+            TextEntry::make('body')->label('案')->columnSpanFull()   // 改行を残すのは本文だけにする（外側に付けると、画面の部品の字下げまで1行目に出る）
+                ->formatStateUsing(fn ($state) => new HtmlString('<div style="white-space:pre-wrap">'.e($state).'</div>')),
             TextEntry::make('answer')->label('返事')->placeholder('—')->columnSpanFull(),
         ]);
     }

@@ -85,7 +85,7 @@ class PlaybookResource extends Resource
             ]),
             Section::make('当たる場面')->columns(2)->schema($match),
             Section::make('やること（上から順に）')->schema([
-                Repeater::make('steps')->label('')->columns(6)->reorderable()->addActionLabel('行を足す')->minItems(1)->schema([
+                Repeater::make('steps')->label('やること')->hiddenLabel()->columns(6)->reorderable()->addActionLabel('行を足す')->minItems(1)->schema([
                     Textarea::make('do')->label('やること')->required()->rows(2)->columnSpan(3),
                     Textarea::make('check')->label('確かめること（何を見れば済みと言えるか）')->rows(2)->columnSpan(3),
                     TextInput::make('when')->label('当たるとき（空なら毎回）')->columnSpan(4),

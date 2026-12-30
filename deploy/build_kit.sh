@@ -13,6 +13,8 @@ rsync -a --exclude '.env' --exclude 'vendor' --exclude 'node_modules' --exclude 
   --exclude 'storage/framework/views/*' --exclude 'database/*.sqlite' --exclude 'database/*.sqlite.new' \
   --exclude 'bootstrap/cache/*.php' --exclude 'CLAUDE.md' --exclude 'AGENTS.md' --exclude '.phpunit*' --exclude 'phpunit.xml' \
   "$ROOT/app/" "$KIT/app/"
+# 空のフォルダの .gitignore は残す（展開の道具によっては空のフォルダが消え、画面が開かなくなる）
+for d in storage/app/private storage/logs storage/framework/sessions storage/framework/views storage/framework/cache/data; do mkdir -p "$KIT/app/$d"; cp "$ROOT/app/$d/.gitignore" "$KIT/app/$d/"; done
 docker run --rm -u "$(id -u)" -e HOME=/tmp -e COMPOSER_HOME=/tmp/composer -v "$KIT/app:/app" -w /app composer:2 \
   composer install --no-dev --optimize-autoloader --no-interaction --no-progress --quiet --no-scripts
 docker run --rm -u "$(id -u)" -e HOME=/tmp -v "$KIT/app:/app" -w /app composer:2 php artisan package:discover --ansi >/dev/null
